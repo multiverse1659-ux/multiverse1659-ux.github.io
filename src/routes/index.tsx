@@ -44,16 +44,16 @@ function Reveal({ children, className = "" }: { children: React.ReactNode; class
   );
 }
 
-function Marquee({ text, sectionHover = false }: { text: string; sectionHover?: boolean }) {
-  const [trigger, setTrigger] = useState(0);
+function Marquee({ text }: { text: string }) {
+  // Same effect as AYUSH / ABOUT ME: reveal on first view, then letters react to the cursor.
   const row = Array.from({ length: 4 }, (_, i) => (
     <span key={i} className="flex shrink-0 items-center gap-10 pr-10">
-      <ScrambleText text={text} duration={1600} scrambleOnHover={false} trigger={trigger} />
+      <ScrambleText text={text} duration={1600} />
       <span className="inline-block size-3 bg-foreground" aria-hidden />
     </span>
   ));
   return (
-    <div className="marquee-fade overflow-hidden border-y border-border py-6" onMouseEnter={sectionHover ? () => setTrigger((value) => value + 1) : undefined}>
+    <div className="marquee-fade overflow-hidden border-y border-border py-6">
       <div className="flex w-max animate-marquee font-display text-4xl font-extrabold uppercase tracking-normal md:text-6xl">
         <div className="flex shrink-0">{row}</div>
         <div className="flex shrink-0" aria-hidden="true">{row}</div>
@@ -130,7 +130,7 @@ function Index() {
           </a>
         </section>
 
-        <Marquee text="Blender + DaVinci Resolve Workflow" sectionHover />
+        <Marquee text="Blender + DaVinci Resolve Workflow" />
 
         <section id="work" className="mx-auto max-w-6xl px-5 py-24">
           <div className="space-y-16 md:space-y-28">
@@ -154,7 +154,7 @@ function Index() {
           </Reveal>
         </section>
 
-        <Marquee text="3D Art • Animation • Video Editing • Color Grading" sectionHover />
+        <Marquee text="3D Art • Animation • Video Editing • Color Grading" />
 
         <section id="contact" className="px-6 py-32 text-center">
           <Reveal>
