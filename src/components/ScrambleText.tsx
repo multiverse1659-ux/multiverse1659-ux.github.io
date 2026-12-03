@@ -23,7 +23,8 @@ function clearProximitySlot(slot: HTMLElement) {
 }
 
 /** Fixed-width letters reveal smoothly, then react individually to a nearby fine pointer. */
-export function ScrambleText({ text, duration = 1100, scrambleOnHover = true, trigger = 0 }: { text: string; duration?: number; scrambleOnHover?: boolean; trigger?: number }) {
+/** `radius` (px) sets how far from the cursor letters react; by default it follows the text height (110-200px). */
+export function ScrambleText({ text, duration = 1100, scrambleOnHover = true, trigger = 0, radius: radiusProp }: { text: string; duration?: number; scrambleOnHover?: boolean; trigger?: number; radius?: number }) {
   const ref = useRef<HTMLSpanElement>(null);
   const frame = useRef(0);
   const proximityFrame = useRef(0);
@@ -108,7 +109,7 @@ export function ScrambleText({ text, duration = 1100, scrambleOnHover = true, tr
       return;
     }
     const rootBox = root.getBoundingClientRect();
-    const radius = Math.min(200, Math.max(110, rootBox.height * 1.2));
+    const radius = radiusProp ?? Math.min(200, Math.max(110, rootBox.height * 1.2));
     const { x, y } = pointer.current;
     if (x < rootBox.left - radius || x > rootBox.right + radius || y < rootBox.top - radius || y > rootBox.bottom + radius) {
       clearProximity();
@@ -160,7 +161,7 @@ export function ScrambleText({ text, duration = 1100, scrambleOnHover = true, tr
       }
     });
     if (anyNear) proximityFrame.current = requestAnimationFrame(proximityTick);
-  }, [clearProximity, scrambleOnHover]);
+  }, [clearProximity, scrambleOnHover, radiusProp]);
 
   useEffect(() => {
     const el = ref.current;

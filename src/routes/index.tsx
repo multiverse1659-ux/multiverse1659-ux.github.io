@@ -48,7 +48,7 @@ function Marquee({ text }: { text: string }) {
   // Same effect as AYUSH / ABOUT ME: reveal on first view, then letters react to the cursor.
   const row = Array.from({ length: 4 }, (_, i) => (
     <span key={i} className="flex shrink-0 items-center gap-10 pr-10">
-      <ScrambleText text={text} duration={1600} />
+      <ScrambleText text={text} duration={1600} radius={200} />
       <span className="inline-block size-3 bg-foreground" aria-hidden />
     </span>
   ));
