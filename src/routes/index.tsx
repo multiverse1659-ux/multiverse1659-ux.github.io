@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Instagram, Mail, MessageCircle, X, ChevronLeft, ChevronRight, ArrowDown } from "lucide-react";
 import { ScrambleText } from "@/components/ScrambleText";
+import { BackgroundMusic } from "@/components/BackgroundMusic";
 import { rows, type MediaItem, type MediaRow } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -64,6 +65,8 @@ function Marquee({ text }: { text: string }) {
 
 function Index() {
   const [viewer, setViewer] = useState<{ items: MediaItem[]; index: number } | null>(null);
+  // True while a video with sound plays in the viewer: the background music stays off meanwhile.
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const lastFocus = useRef<HTMLElement | null>(null);
 
@@ -73,10 +76,14 @@ function Index() {
   };
   const close = useCallback(() => {
     setViewer(null);
+    setVideoPlaying(false);
     lastFocus.current?.focus();
   }, []);
   const step = useCallback(
-    (d: number) => setViewer((v) => (v ? { ...v, index: (v.index + d + v.items.length) % v.items.length } : v)),
+    (d: number) => {
+      setVideoPlaying(false);
+      setViewer((v) => (v ? { ...v, index: (v.index + d + v.items.length) % v.items.length } : v));
+    },
     [],
   );
 
@@ -179,6 +186,8 @@ function Index() {
         </footer>
       </main>
 
+      <BackgroundMusic videoPlaying={videoPlaying} />
+
       {viewer && current && (
         <div role="dialog" aria-modal="true" aria-label="Media viewer" className="fixed inset-0 z-50 flex items-center justify-center bg-background/95 p-4" onClick={close}>
           <button ref={closeBtn} type="button" onClick={close} aria-label="Close viewer" className="absolute right-5 top-5 rounded-full border border-border p-2 hover:border-accent">
@@ -196,7 +205,7 @@ function Index() {
           )}
           <figure className="flex max-h-full max-w-5xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
             {current.kind === "video" ? (
-              <video key={current.src} src={current.src} controls autoPlay playsInline className="max-h-[80vh] w-auto" />
+              <video key={current.src} src={current.src} controls autoPlay playsInline onPlay={() => setVideoPlaying(true)} onPause={() => setVideoPlaying(false)} onEnded={() => setVideoPlaying(false)} className="max-h-[80vh] w-auto" />
             ) : (
               <img key={current.src} src={current.src} alt={current.label} className="max-h-[80vh] w-auto object-contain" />
             )}

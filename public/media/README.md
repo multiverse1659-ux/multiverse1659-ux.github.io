@@ -16,5 +16,7 @@ Put your 12 files here with exactly these names (the site loads them from /media
 | sky-room.mp4 | 17.6 MB |
 | chair.mp4 | 8.6 MB |
 | portal.mp4 | 48.4 MB |
+| bg-music-1.m4a | (optional) background song 1 |
+| bg-music-2.mp3 | (optional) background song 2 |
 
 GitHub blocks single files over 100 MB, so every file here is fine (the biggest is portal.mp4 at 48 MB).
